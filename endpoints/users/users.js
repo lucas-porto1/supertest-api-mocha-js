@@ -32,3 +32,22 @@ export const postUser = async (body) => {
 
   return response;
 };
+
+export const putUser = async (id, body) => {
+  const response = await request
+    .put(`${usersEndpoint}/${id}`)
+    .set('x-api-key', apiKey)
+    .send(body)
+    .accept('application/json');
+
+  return response;
+};
+
+export const deleteUser = async (id) => {
+  const response = await request
+    .delete(`${usersEndpoint}/${id}`)
+    .set('x-api-key', apiKey)
+    .accept('application/json');
+
+  return response;
+};
